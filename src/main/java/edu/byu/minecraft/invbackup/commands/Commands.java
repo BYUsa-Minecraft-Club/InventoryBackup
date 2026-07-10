@@ -9,25 +9,27 @@ import edu.byu.minecraft.invbackup.data.LogType;
 import edu.byu.minecraft.invbackup.data.PlayerBackupData;
 import edu.byu.minecraft.invbackup.gui.AllBackupListGui;
 import edu.byu.minecraft.invbackup.gui.PlayerBackupListGui;
-import me.lucko.fabric.api.permissions.v0.Permissions;
+import net.fabricmc.fabric.api.permission.v1.PermissionPredicates;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands.CommandSelection;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.permissions.PermissionLevel;
 
 import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
 
 public class Commands {
+    private static final Identifier ADMIN_PERMISSION = Identifier.fromNamespaceAndPath(InventoryBackup.MOD_ID,"admin");
 
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext registryAccess,
                                 CommandSelection environment) {
-        dispatcher.register(literal("invbackup").requires(Permissions.require("inventorybackup", 3)
-                        .and(CommandSourceStack::isPlayer))
+        dispatcher.register(literal("invbackup").requires(src -> src.isPlayer() && src.checkPermission(ADMIN_PERMISSION, PermissionLevel.ADMINS))
                 .then(literal("restore").executes(Commands::listAll)
                         .then(argument("player", StringArgumentType.word())
                                 .suggests(SuggestionProviders::allPlayers)

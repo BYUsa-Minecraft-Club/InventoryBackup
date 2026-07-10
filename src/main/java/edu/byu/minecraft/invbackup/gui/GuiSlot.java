@@ -29,7 +29,7 @@ public record GuiSlot(@Nullable GuiElement element, @Nullable Slot slot) {
     static final GuiSlot EMPTY;
     static final ItemStack EMPTY_STACK;
     static {
-        EMPTY_STACK = new ItemStack(Items.BLACK_STAINED_GLASS_PANE);
+        EMPTY_STACK = new ItemStack(Items.STAINED_GLASS_PANE.black());
         EMPTY_STACK.set(DataComponents.ITEM_NAME, Component.empty());
         EMPTY = GuiSlot.of(GuiElementBuilder.from(EMPTY_STACK).hideTooltip().hideDefaultTooltip());
     }

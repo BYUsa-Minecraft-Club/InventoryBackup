@@ -13,7 +13,7 @@ class GuiConfig {
 
     static final GuiElementBuilder PREVIOUS_MENU_BUTTON = GuiSlot.builder(Items.BARRIER, "Previous Menu");
 
-    static final GuiElementBuilder RESTORE_INVENTORY_BUTTON = GuiSlot.builder(Items.LIME_DYE, "Restore Inventory");
+    static final GuiElementBuilder RESTORE_INVENTORY_BUTTON = GuiSlot.builder(Items.DYE.lime(), "Restore Inventory");
 
     static GuiElementBuilder teleportButton(String target) {
         return GuiSlot.builder(Items.ENDER_PEARL, "Teleport to " + target);
@@ -21,7 +21,7 @@ class GuiConfig {
 
     static Item logTypeItem(LogType type) {
         return switch (type) {
-            case JOIN -> Items.BLUE_BED;
+            case JOIN -> Items.BED.blue();
             case QUIT -> Items.FIREWORK_ROCKET;
             case DEATH -> Items.SKELETON_SKULL;
             case WORLD_CHANGE -> Items.END_PORTAL_FRAME;
