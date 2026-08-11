@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Items;
 
@@ -72,6 +73,6 @@ public class PlayerBackupListGui extends PagedGui {
     }
 
     private List<LogType> getLogTypes() {
-        return new ArrayList<>(InventoryBackup.data.getData().get(targetUUID).keySet());
+        return new ArrayList<>(InventoryBackup.data.getBackupData(player.level().getServer(), targetUUID).getData().keySet());
     }
 }

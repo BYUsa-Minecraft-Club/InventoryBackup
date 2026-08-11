@@ -9,7 +9,6 @@ import edu.byu.minecraft.invbackup.data.LogType;
 import edu.byu.minecraft.invbackup.data.PlayerBackupData;
 import edu.byu.minecraft.invbackup.gui.AllBackupListGui;
 import edu.byu.minecraft.invbackup.gui.PlayerBackupListGui;
-import net.fabricmc.fabric.api.permission.v1.PermissionPredicates;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands.CommandSelection;
@@ -70,7 +69,8 @@ public class Commands {
         try {
             for (ServerPlayer player : context.getSource().getServer().getPlayerList().getPlayers()) {
                 PlayerBackupData backupData = PlayerBackupData.forPlayer(player, LogType.FORCE);
-                InventoryBackup.data.addBackup(backupData);
+                InventoryBackup.data.getBackupData(context.getSource().getServer(),player.getUUID())
+                        .addBackup(backupData);
             }
             context.getSource().sendSystemMessage(Component.nullToEmpty("Backups created"));
         }
@@ -86,7 +86,7 @@ public class Commands {
             ServerPlayer executor = context.getSource().getPlayer();
             ServerPlayer target = EntityArgument.getPlayer(context, "player");
             PlayerBackupData backupData = PlayerBackupData.forPlayer(target, LogType.FORCE);
-            InventoryBackup.data.addBackup(backupData);
+            InventoryBackup.data.getBackupData(context.getSource().getServer(), target.getUUID()).addBackup(backupData);
             assert executor != null;
             executor.sendSystemMessage(Component.nullToEmpty("Backup created"));
         }

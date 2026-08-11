@@ -71,7 +71,8 @@ public record PlayerBackupData(UUID uuid, Long timestamp, Map<Integer, ItemStack
 
 
     public void restore(ServerPlayer targetPlayer) {
-        InventoryBackup.data.addBackup(forPlayer(targetPlayer, LogType.FORCE));
+        InventoryBackup.data.getBackupData(targetPlayer.level().getServer(), targetPlayer.getUUID())
+                .addBackup(forPlayer(targetPlayer, LogType.FORCE));
 
         restore(main, targetPlayer.getInventory());
         restore(enderChest, targetPlayer.getEnderChestInventory());

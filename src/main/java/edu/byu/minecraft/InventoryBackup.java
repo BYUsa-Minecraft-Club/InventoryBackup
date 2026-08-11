@@ -4,7 +4,7 @@ import com.mojang.authlib.GameProfile;
 import edu.byu.minecraft.invbackup.commands.Commands;
 import edu.byu.minecraft.invbackup.data.LogType;
 import edu.byu.minecraft.invbackup.data.PlayerBackupData;
-import edu.byu.minecraft.invbackup.data.SaveData;
+import edu.byu.minecraft.invbackup.data.PlayerData;
 import edu.byu.minecraft.invbackup.mixin.PlayerManagerAccessor;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
@@ -42,7 +42,7 @@ public class InventoryBackup implements ModInitializer {
 
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
-    public static SaveData data;
+    public static PlayerData data;
 
 
     @Override
@@ -53,13 +53,13 @@ public class InventoryBackup implements ModInitializer {
     }
 
     private void serverStarted(MinecraftServer server) {
-        data = SaveData.getServerState(server);
+        data = PlayerData.getServerState(server);
     }
 
     private void entityUnload(Entity entity, ServerLevel world) {
         if (entity instanceof ServerPlayer player && player.getHealth() > 0 && !player.hasDisconnected()) {
             PlayerBackupData backupData = PlayerBackupData.forPlayer(player, LogType.WORLD_CHANGE);
-            InventoryBackup.data.addBackup(backupData);
+            InventoryBackup.data.getBackupData(world.getServer(), player.getUUID()).addBackup(backupData);
         }
     }
 

@@ -86,11 +86,11 @@ public class TypedBackupListGui extends PagedGui {
         List<PlayerBackupData> ret;
         if (logType == null) {
             ret = new ArrayList<>();
-            for (var hi : InventoryBackup.data.getData().get(targetUUID).entrySet()) {
+            for (var hi : InventoryBackup.data.getBackupData(player.level().getServer(), targetUUID).getData().entrySet()) {
                 ret.addAll(hi.getValue());
             }
         } else {
-            ret = InventoryBackup.data.getData().get(targetUUID).get(logType);
+            ret = InventoryBackup.data.getBackupData(player.level().getServer(), targetUUID).getData().get(logType);
         }
         ret.sort(Comparator.comparing(PlayerBackupData::timestamp));
         return ret;
