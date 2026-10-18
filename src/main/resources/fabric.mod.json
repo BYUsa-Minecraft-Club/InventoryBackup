@@ -21,9 +21,9 @@
 	},
 	"mixins": ["invbackup.mixins.json"],
 	"depends": {
-		"fabricloader": ">=0.16.2",
-		"minecraft": "^26.1",
-		"java": ">=21",
+		"fabricloader": ">=0.18.5",
+		"minecraft": "^26.3",
+		"java": ">=25",
 		"fabric-api": "*"
 	},
 	"suggests": {

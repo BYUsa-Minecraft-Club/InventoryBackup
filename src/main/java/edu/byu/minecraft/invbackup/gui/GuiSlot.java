@@ -103,7 +103,7 @@ public record GuiSlot(@Nullable GuiElement element, @Nullable Slot slot) {
             if (destWorld == null) return;
 
             player.teleportTo(destWorld, pos.x(), pos.y(), pos.z(), Relative.DELTA, 0, 0, false);
-            player.randomTeleport(pos.x(), pos.y(), pos.z(), false);
+            // player.randomTeleport(pos.x(), pos.y(), pos.z(), false);
             PagedGui.playClickSound(player, BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.CHORUS_FRUIT_TELEPORT));
         }));
     }
