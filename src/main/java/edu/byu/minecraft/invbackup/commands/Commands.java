@@ -1,7 +1,6 @@
 package edu.byu.minecraft.invbackup.commands;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import edu.byu.minecraft.InventoryBackup;
@@ -9,10 +8,12 @@ import edu.byu.minecraft.invbackup.data.LogType;
 import edu.byu.minecraft.invbackup.data.PlayerBackupData;
 import edu.byu.minecraft.invbackup.gui.AllBackupListGui;
 import edu.byu.minecraft.invbackup.gui.PlayerBackupListGui;
+import net.fabricmc.fabric.api.permission.v1.PermissionPredicates;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands.CommandSelection;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
@@ -28,10 +29,10 @@ public class Commands {
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext registryAccess,
                                 CommandSelection environment) {
-        dispatcher.register(literal("invbackup").requires(src -> src.isPlayer() && src.checkPermission(ADMIN_PERMISSION, PermissionLevel.ADMINS))
+        dispatcher.register(literal("invbackup").requires(PermissionPredicates.custom(src -> src.checkPermission(ADMIN_PERMISSION, PermissionLevel.ADMINS), false) )
                 .then(literal("restore").executes(Commands::listAll)
-                        .then(argument("player", StringArgumentType.word())
-                                .suggests(SuggestionProviders::allPlayers)
+                        .then(argument("player", StringArgument.word())
+                                .suggests(CustomSuggestionProviders.ALL_PLAYERS)
                                 .executes(Commands::listPlayer)))
                 .then(literal("forcebackup").executes(Commands::forceBackupAll)
                         .then(argument("player", EntityArgument.player()).executes(Commands::forceBackupPlayer)))
@@ -41,7 +42,7 @@ public class Commands {
     }
 
 
-    private static int listAll(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+    private static int listAll(CommandContext<CommandSourceStack> context) {
         ServerPlayer executor = context.getSource().getPlayer();
         try {
             new AllBackupListGui(executor).open();
@@ -65,7 +66,7 @@ public class Commands {
     }
 
 
-    private static int forceBackupAll(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+    private static int forceBackupAll(CommandContext<CommandSourceStack> context) {
         try {
             for (ServerPlayer player : context.getSource().getServer().getPlayerList().getPlayers()) {
                 PlayerBackupData backupData = PlayerBackupData.forPlayer(player, LogType.FORCE);
@@ -97,7 +98,7 @@ public class Commands {
         return 0;
     }
 
-    private static int help(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+    private static int help(CommandContext<CommandSourceStack> context) {
         ServerPlayer executor = context.getSource().getPlayer();
         assert executor != null;
         executor.sendSystemMessage(Component.nullToEmpty("""
@@ -111,7 +112,7 @@ public class Commands {
     }
 
     public static ServerPlayer getPlayer(CommandContext<CommandSourceStack> context) {
-        String playerName = StringArgumentType.getString(context, "player");
+        String playerName = StringArgument.getString(context, "player");
         MinecraftServer server = context.getSource().getServer();
         return InventoryBackup.getPlayer(playerName, server);
     }

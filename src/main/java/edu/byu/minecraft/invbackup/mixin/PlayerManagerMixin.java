@@ -22,7 +22,7 @@ public class PlayerManagerMixin {
 
     @Inject(method = "placeNewPlayer", at = @At("TAIL"))
     public void injectOnPlayerConnect(Connection connection, ServerPlayer player,
-                                      CommonListenerCookie clientData, CallbackInfo ci) {
+                                      CommonListenerCookie cookie, CallbackInfo ci) {
         InventoryBackup.data.checkPlayer(player);
         PlayerBackupData backupData = PlayerBackupData.forPlayer(player, LogType.JOIN);
         InventoryBackup.data.getBackupData(server, player.getUUID()).addBackup(backupData);

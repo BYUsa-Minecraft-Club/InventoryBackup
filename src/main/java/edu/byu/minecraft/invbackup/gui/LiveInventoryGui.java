@@ -32,9 +32,9 @@ public class LiveInventoryGui extends PagedGui {
     @Override
     protected GuiSlot getElement(int id) {
         if (id < 4) {                                                        //3 - id -> helmet first
-            return GuiSlot.of(new Slot(target.getInventory(), 36 + 3 - id, 0, 0));
+            return GuiSlot.of(new Slot(target.getInventory(), 36 + 3 - id, 0, 0, Slot.Section.CONTAINER));
         } else if (id == 8) {
-            return GuiSlot.of(new Slot(target.getInventory(), 40, 0, 0));
+            return GuiSlot.of(new Slot(target.getInventory(), 40, 0, 0, Slot.Section.CONTAINER));
         } else if (id == 4) {
             return GuiSlot.of(GuiElementBuilder.from(GuiSlot.EMPTY_STACK).setName(Component.nullToEmpty("← Armor ←")));
         } else if (id == 7) {
@@ -43,13 +43,13 @@ public class LiveInventoryGui extends PagedGui {
             return GuiSlot.empty();
         }
         else if(id < 36) {
-            return GuiSlot.of(new Slot(target.getInventory(), id, 0, 0));
+            return GuiSlot.of(new Slot(target.getInventory(), id, 0, 0, Slot.Section.CONTAINER));
         }
         else if (id < 45) {
-            return GuiSlot.of(new Slot(target.getInventory(), id - 36, 0, 0));
+            return GuiSlot.of(new Slot(target.getInventory(), id - 36, 0, 0, Slot.Section.CONTAINER));
         }
         else if (id < 72) {
-            return GuiSlot.of(new Slot(target.getEnderChestInventory(), id - 45, 0, 0));
+            return GuiSlot.of(new Slot(target.getEnderChestInventory(), id - 45, 0, 0, Slot.Section.CONTAINER));
         }
         return GuiSlot.empty();
     }

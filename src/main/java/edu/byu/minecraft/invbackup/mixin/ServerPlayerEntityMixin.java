@@ -19,7 +19,7 @@ public class ServerPlayerEntityMixin {
     private net.minecraft.server.MinecraftServer server;
 
     @Inject(method = "die", at = @At("HEAD"))
-    public void injectOnDeath(DamageSource damageSource, CallbackInfo ci) {
+    public void injectOnDeath(DamageSource source, CallbackInfo ci) {
         ServerPlayer player = ((ServerPlayer) (Object) this);
         String deathMessage = player.getCombatTracker().getDeathMessage().getString();
         PlayerBackupData backupData = PlayerBackupData.forPlayer(player, LogType.DEATH, deathMessage);

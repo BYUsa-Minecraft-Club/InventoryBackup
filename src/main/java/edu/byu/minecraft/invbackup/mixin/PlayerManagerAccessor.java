@@ -8,5 +8,5 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 @Mixin(PlayerList.class)
 public interface PlayerManagerAccessor {
     @Invoker("save")
-    public void callSavePlayerData(ServerPlayer player);
+    void callSavePlayerData(ServerPlayer player);
 }

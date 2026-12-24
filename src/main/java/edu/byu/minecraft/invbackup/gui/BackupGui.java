@@ -65,7 +65,7 @@ public class BackupGui extends PagedGui {
             return GuiSlot.EMPTY;
         }
 
-        return GuiSlot.of(new Slot(new SimpleContainer(itemStack != null ? itemStack.copy() : ItemStack.EMPTY), 0, 0, 0));
+        return GuiSlot.of(new Slot(new SimpleContainer(itemStack != null ? itemStack.copy() : ItemStack.EMPTY), 0, 0, 0, Slot.Section.CONTAINER));
     }
 
     @Override
